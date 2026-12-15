@@ -13,9 +13,12 @@ export type SkillGroup = {
 
 export type Capability = {
   number: string;
+  /** A single decorative character, shown large beside the card. */
+  glyph: string;
+  /** What the glyph means, so the decoration is not a mystery. */
+  glyphMeaning: string;
   title: string;
   description: string;
-  icon: "api" | "database" | "cache" | "tools";
 };
 
 export type Project = {
@@ -36,19 +39,19 @@ export type ApproachStep = {
 
 export const approach: ApproachStep[] = [
   {
-    title: "Understand the problem.",
+    title: "Understand the problem first.",
     description:
-      "Start with what the system needs to do. Work through the data, the constraints, and the people using it.",
+      "Before any code, I want to know what the system actually has to do, what the data looks like, and who is going to rely on it.",
   },
   {
-    title: "Build it thoughtfully.",
+    title: "Build it so the next person can follow.",
     description:
-      "Keep the API clear, the queries deliberate, and the structure easy to follow. Make the small decisions count.",
+      "Clear endpoints, deliberate queries, a structure that does not need a tour guide. Usually that next person is me, six weeks later.",
   },
   {
-    title: "Test. Measure. Improve.",
+    title: "Measure, then improve.",
     description:
-      "Check the behavior, read the execution plan, and improve what the evidence points to. Then do it again.",
+      "Check the behaviour, read the execution plan, and change what the evidence points to rather than what I guess. Then look again.",
   },
 ];
 
@@ -67,7 +70,7 @@ export const contactDetails = {
 export const skillGroups: SkillGroup[] = [
   {
     name: "Backend & languages",
-    description: "The foundations behind the interface.",
+    description: "What most of my code is written in.",
     skills: [
       "TypeScript",
       "JavaScript",
@@ -79,12 +82,12 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     name: "Databases & caching",
-    description: "Thoughtful queries. Less waiting.",
+    description: "Where the data lives, and how quickly it comes back.",
     skills: ["SQL", "PostgreSQL", "Oracle", "Neon", "Redis"],
   },
   {
     name: "Tools & delivery",
-    description: "From a local request to a running service.",
+    description: "Getting code from my machine to a running service.",
     skills: ["Docker", "Postman", "Git", "HTML5", "CSS3"],
   },
 ];
@@ -92,31 +95,35 @@ export const skillGroups: SkillGroup[] = [
 export const capabilities: Capability[] = [
   {
     number: "01",
-    title: "APIs with purpose.",
+    glyph: "通",
+    glyphMeaning: "to connect",
+    title: "APIs that read clearly.",
     description:
-      "Building RESTful APIs with NestJS, Express, TypeScript, and C#. Clear endpoints, useful responses, and a structure that is easy to work with.",
-    icon: "api",
+      "RESTful APIs with NestJS, Express, TypeScript, and C#. I want an endpoint to say what it does, and an error to say what went wrong.",
   },
   {
     number: "02",
-    title: "Data, without the wait.",
+    glyph: "库",
+    glyphMeaning: "a storehouse",
+    title: "Queries that don’t keep you waiting.",
     description:
-      "Writing and optimizing SQL for PostgreSQL, Neon, and Oracle. Looking at indexes and execution plans to understand where query time goes.",
-    icon: "database",
+      "SQL on PostgreSQL, Neon, and Oracle. When something is slow, I read the indexes and the execution plan to see where the time actually goes.",
   },
   {
     number: "03",
-    title: "A little less work.",
+    glyph: "速",
+    glyphMeaning: "swift",
+    title: "Caching, where it actually helps.",
     description:
-      "Using Redis to speed up responses and reduce database load, with attention to what should be cached and when it needs refreshing.",
-    icon: "cache",
+      "Redis to take load off the database and answer faster, while staying honest about what is safe to cache and when it has to be refreshed.",
   },
   {
     number: "04",
-    title: "Ready for the next step.",
+    glyph: "器",
+    glyphMeaning: "tools",
+    title: "Getting it out the door.",
     description:
-      "Testing and documenting APIs with Postman, containerizing applications with Docker, deploying to servers, and managing changes with Git.",
-    icon: "tools",
+      "Testing and documenting APIs in Postman, packaging apps with Docker, deploying them to a server, and keeping the history tidy in Git.",
   },
 ];
 

@@ -1,11 +1,18 @@
 node_modules/
 .next/
 out/
-.env*
-!.env.example
 *.tsbuildinfo
 next-env.d.ts
 playwright-report/
 test-results/
 .DS_Store
 .vercel/
+
+# Env files (including the example)
+.env
+.env*
+
+# Local AI agent folders
+.agents/
+.agent/
+.claude/
