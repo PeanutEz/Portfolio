@@ -16,7 +16,7 @@ test("real API, keyboard dialog, and desktop accessibility", async ({
   expect((await response).status()).toBe(200);
   await expect(page.getByRole("status")).toHaveText(/200 OK/);
   const trigger = page.getByRole("button", {
-    name: "Read concept: The API, underneath.",
+    name: "Read the notes on The API, underneath.",
   });
   await trigger.click();
   await expect(page.getByRole("dialog")).toBeVisible();
@@ -106,7 +106,7 @@ test("normal motion, request recovery, and nested modal scrolling", async ({
 }) => {
   await page.setViewportSize({ width: 1280, height: 640 });
   await page.goto("/");
-  await expect(page.getByText("INITIALIZING PORTFOLIO")).not.toBeVisible({
+  await expect(page.getByText("Grinding the ink…")).not.toBeVisible({
     timeout: 5000,
   });
   await page.route("**/api/hello", (route) => route.abort());
@@ -115,9 +115,9 @@ test("normal motion, request recovery, and nested modal scrolling", async ({
   await page.unroute("**/api/hello");
   await page.getByRole("button", { name: "Send request" }).click();
   await expect(page.getByRole("status")).toHaveText(/200 OK/);
-  await page.getByRole("link", { name: "Explore my thinking" }).click();
+  await page.getByRole("link", { name: "See what I’m exploring" }).click();
   const trigger = page.getByRole("button", {
-    name: "Read concept: The API, underneath.",
+    name: "Read the notes on The API, underneath.",
   });
   await trigger.click();
   const dialog = page.getByRole("dialog");

@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "Luke — Backend Developer. Behind the interface. Beyond the ordinary.";
+  "Luke — Backend Developer. I build the parts of software you never see.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -14,38 +14,45 @@ export default function Image() {
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        background: "#f3f7fc",
-        color: "#18334f",
+        background: "#f3ebdc",
+        color: "#211c18",
         padding: "90px",
-        fontFamily: "sans-serif",
+        fontFamily: "serif",
       }}
     >
       <div
         style={{
           display: "flex",
           fontSize: 22,
-          letterSpacing: 5,
-          color: "#2463ba",
+          letterSpacing: 2,
+          color: "#a3291c",
           marginBottom: 38,
         }}
       >
-        BACKEND DEVELOPER
+        Backend developer
       </div>
       <div
         style={{
           display: "flex",
           fontSize: 130,
-          fontWeight: 700,
-          letterSpacing: -7,
+          fontWeight: 600,
+          letterSpacing: -4,
         }}
       >
-        Luke<span style={{ color: "#2463ba" }}>.</span>
+        Luke
       </div>
-      <div style={{ fontSize: 36, color: "#53677f", marginTop: 28 }}>
-        Behind the interface. Beyond the ordinary.
+      <div style={{ fontSize: 36, color: "#5d5248", marginTop: 28 }}>
+        I build the parts of software you never see.
       </div>
       <div
-        style={{ width: 90, height: 4, background: "#2463ba", marginTop: 45 }}
+        style={{
+          width: 64,
+          height: 64,
+          background: "#a3291c",
+          marginTop: 45,
+          borderRadius: 4,
+          transform: "rotate(-4deg)",
+        }}
       />
     </div>,
     size,

@@ -1,17 +1,6 @@
-import { BracketsCurlyIcon } from "@phosphor-icons/react/dist/ssr/BracketsCurly";
-import { DatabaseIcon } from "@phosphor-icons/react/dist/ssr/Database";
-import { GitBranchIcon } from "@phosphor-icons/react/dist/ssr/GitBranch";
-import { LightningIcon } from "@phosphor-icons/react/dist/ssr/Lightning";
-import { TerminalWindowIcon } from "@phosphor-icons/react/dist/ssr/TerminalWindow";
 import Reveal from "@/components/Reveal";
+import SectionHeading from "@/components/SectionHeading";
 import { capabilities } from "@/data/portfolio";
-
-const capabilityIcons = {
-  api: BracketsCurlyIcon,
-  database: DatabaseIcon,
-  cache: LightningIcon,
-  tools: TerminalWindowIcon,
-};
 
 export default function About() {
   return (
@@ -20,80 +9,52 @@ export default function About() {
       id="about"
       aria-labelledby="about-heading"
     >
-      <Reveal>
-        <div className="section-heading">
-          <div>
-            <p className="section-kicker">
-              <span className="section-number">01 /</span> A LITTLE CONTEXT
-            </p>
-            <h2 id="about-heading">
-              Hello, I’m Luke<span className="accent">.</span>
-            </h2>
-          </div>
-          <span className="section-aside">
-            BACKEND DEVELOPER
-            <br />
-            CURIOUS BY DEFAULT
-          </span>
-        </div>
-      </Reveal>
+      <SectionHeading id="about-heading" numeral="壹" kicker="A bit about me">
+        Hello, I’m Luke.
+      </SectionHeading>
       <div className="about-grid">
-        <Reveal>
-          <div className="about-aside">
-            <span className="about-glyph" aria-hidden="true">
-              {"{ }"}
-            </span>
-            <p>
-              The part you don’t see.
-              <br />
-              <span className="accent">The difference you feel.</span>
-            </p>
-          </div>
+        <Reveal className="about-scroll">
+          <p className="couplet" lang="zh">
+            慢工出细活
+          </p>
+          <p className="couplet-translation">
+            “Slow work makes fine work.” An old saying I keep coming back to.
+          </p>
         </Reveal>
         <Reveal delay={0.1} className="about-copy">
+          <p className="about-lead">
+            I like the work that happens behind the screen. An API that makes
+            sense on the first read. A query that stops being slow. A system
+            that just keeps working, so nobody has to think about it.
+          </p>
           <p>
-            I like the work that happens behind the screen. The API that makes
-            sense. The query that stops being slow. The system that simply keeps
-            working.
+            Most of what I write is backend code in Node.js, TypeScript, and C#.
+            I spend a lot of time with relational databases, reach for Redis
+            when it genuinely helps, and pay attention to the unglamorous steps
+            between writing code and running it.
           </p>
-          <p className="about-secondary">
-            My focus is backend development with Node.js, TypeScript, and C#. I
-            work with relational databases, use Redis where it helps, and care
-            about the details between writing code and running it.
+          <p>
+            My name in Chinese is <span lang="zh">嘉乐</span>. That’s the little
+            red seal you’ll see around this page.
           </p>
-          <div className="about-principles">
-            <span>
-              <GitBranchIcon size={17} />
-              Clear structure
-            </span>
-            <span>
-              <DatabaseIcon size={17} />
-              Thoughtful data
-            </span>
-            <span>
-              <LightningIcon size={17} />
-              Practical performance
-            </span>
-          </div>
         </Reveal>
       </div>
       <div className="capabilities-grid">
-        {capabilities.map((capability, index) => {
-          const Icon = capabilityIcons[capability.icon];
-
-          return (
-            <Reveal key={capability.number} delay={index * 0.06}>
-              <article className="capability">
-                <Icon className="capability-icon" size={27} weight="regular" />
-                <div>
-                  <span className="capability-number">{capability.number}</span>
-                  <h3>{capability.title}</h3>
-                  <p>{capability.description}</p>
-                </div>
-              </article>
-            </Reveal>
-          );
-        })}
+        {capabilities.map((capability, index) => (
+          <Reveal key={capability.number} delay={index * 0.06}>
+            <article className="capability">
+              <span className="capability-glyph" lang="zh" aria-hidden="true">
+                {capability.glyph}
+              </span>
+              <p className="capability-meaning">
+                <span lang="zh">{capability.glyph}</span>,{" "}
+                {capability.glyphMeaning}
+              </p>
+              <h3>{capability.title}</h3>
+              <p>{capability.description}</p>
+            </article>
+          </Reveal>
+        ))}
       </div>
     </section>
   );

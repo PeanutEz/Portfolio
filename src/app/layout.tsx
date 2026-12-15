@@ -2,8 +2,13 @@ import type { Metadata, Viewport } from "next";
 import "@fontsource/geist/latin-400.css";
 import "@fontsource/geist/latin-500.css";
 import "@fontsource/geist/latin-600.css";
-import "@fontsource/geist/latin-700.css";
 import "@fontsource/geist-mono/latin-400.css";
+import "@fontsource/cormorant-garamond/latin-500.css";
+import "@fontsource/cormorant-garamond/latin-600.css";
+import "@fontsource/cormorant-garamond/latin-500-italic.css";
+import "@fontsource/noto-serif-sc/chinese-simplified-500.css";
+import "@fontsource/noto-serif-sc/chinese-simplified-700.css";
+import "@fontsource/ma-shan-zheng/chinese-simplified-400.css";
 import "lenis/dist/lenis.css";
 import "./globals.css";
 import MotionProvider from "@/components/MotionProvider";
@@ -14,9 +19,9 @@ export const metadata: Metadata = {
   metadataBase: getSiteUrl(),
   title: "Luke (嘉乐) — Backend Developer",
   description:
-    "I build APIs, work with databases, and enjoy making systems fast and reliable. Backend development with TypeScript, Node.js, C#, PostgreSQL, and Redis.",
+    "I’m Luke, a backend developer. I build APIs, work with databases, and enjoy making systems fast and reliable with TypeScript, Node.js, C#, PostgreSQL, and Redis.",
   openGraph: {
-    title: "Luke — Behind the interface.",
+    title: "Luke — the parts of software you never see",
     description: "APIs. Databases. The details that make a system work.",
     type: "website",
     locale: "en_US",
@@ -25,7 +30,7 @@ export const metadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-export const viewport: Viewport = { themeColor: "#ffffff" };
+export const viewport: Viewport = { themeColor: "#f3ebdc" };
 
 export default function RootLayout({
   children,

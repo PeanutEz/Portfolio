@@ -1,7 +1,6 @@
 "use client";
 
 import { useRef } from "react";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
 import { XIcon } from "@phosphor-icons/react/dist/csr/X";
 import type { Project } from "@/data/portfolio";
 
@@ -13,10 +12,10 @@ export default function ProjectDetails({ project }: { project: Project }) {
       <button
         ref={trigger}
         className="project-open"
-        aria-label={`Read concept: ${project.title}`}
+        aria-label={`Read the notes on ${project.title}`}
         onClick={() => dialog.current?.showModal()}
       >
-        <ArrowUpRightIcon size={21} />
+        Read the notes <span aria-hidden="true">→</span>
       </button>
       <dialog
         ref={dialog}
@@ -34,21 +33,15 @@ export default function ProjectDetails({ project }: { project: Project }) {
             aria-label="Close concept details"
             onClick={() => dialog.current?.close()}
           >
-            <XIcon size={22} />
+            <XIcon size={20} />
           </button>
           <p className="project-category">{project.category}</p>
           <h2 id={`${project.id}-title`}>{project.title}</h2>
           <p>{project.description}</p>
-          <div className="dialog-stack">
-            {project.stack.map((tech) => (
-              <span className="skill-tag" key={tech}>
-                {tech}
-              </span>
-            ))}
-          </div>
+          <p className="project-stack">{project.stack.join(" · ")}</p>
           <h3>The question</h3>
           <p>{project.challenge}</p>
-          <h3>The approach</h3>
+          <h3>How I’d approach it</h3>
           <p>{project.approach}</p>
           <h3>Things to explore</h3>
           <ul>
@@ -57,8 +50,8 @@ export default function ProjectDetails({ project }: { project: Project }) {
             ))}
           </ul>
           <p className="dialog-note">
-            An engineering concept, shared as a look at how I think. This is not
-            a completed project or a performance claim.
+            A concept study, shared to show how I think. It isn’t a finished
+            project, and it makes no performance claims.
           </p>
         </div>
       </dialog>

@@ -1,9 +1,6 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowRightIcon } from "@phosphor-icons/react/dist/csr/ArrowRight";
-import { DatabaseIcon } from "@phosphor-icons/react/dist/csr/Database";
-import { HardDrivesIcon } from "@phosphor-icons/react/dist/csr/HardDrives";
 import { PlayIcon } from "@phosphor-icons/react/dist/csr/Play";
 import { SpinnerGapIcon } from "@phosphor-icons/react/dist/csr/SpinnerGap";
 
@@ -12,6 +9,13 @@ type ApiResponse = {
   role: string;
   focus: string[];
   loves: string;
+};
+
+const fallback: ApiResponse = {
+  name: "Luke (嘉乐)",
+  role: "Backend Developer",
+  focus: ["thoughtful APIs", "efficient databases", "reliable systems"],
+  loves: "the details that matter",
 };
 
 export default function ApiTerminal() {
@@ -40,117 +44,52 @@ export default function ApiTerminal() {
     }
   }
 
+  const data = response ?? fallback;
+
   return (
-    <div className="hero-visual">
-      <div className="visual-label">
-        <span>UNDER THE HOOD</span>
-        <span>luke.dev / hello</span>
-      </div>
-      <div className="terminal">
-        <div className="terminal-header">
-          <div className="window-dots" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </div>
-          <span className="terminal-title">hello.http</span>
-          <span className="terminal-tag">REST API</span>
+    <figure className="hero-visual">
+      <div className="inkstone">
+        <div className="inkstone-header">
+          <span className="inkstone-title">hello.http</span>
+          <span className="inkstone-hint">a real endpoint, try it</span>
         </div>
-        <div className="terminal-body">
-          <div className="terminal-request">
-            <span className="method">GET</span>
-            <span>/api/hello</span>
-            <span className="code-comment">HTTP/1.1</span>
-          </div>
-          <div className="terminal-code" aria-label="Example JSON response">
-            <div className="code-line">
-              <span className="line-no">01</span>
-              <span className="code-punctuation">{"{"}</span>
-            </div>
-            <div className="code-line">
-              <span className="line-no">02</span>
-              <span>
-                &nbsp;&nbsp;<span className="code-key">&quot;name&quot;</span>:{" "}
-                <span className="code-string">
-                  &quot;{response?.name || "Luke (嘉乐)"}&quot;
-                </span>
-                ,
+        <div className="inkstone-body">
+          <p className="inkstone-request">
+            <span className="method">GET</span> /api/hello
+          </p>
+          <pre className="inkstone-code" aria-label="Example JSON response">
+            <span className="code-punctuation">{"{"}</span>
+            {"\n  "}
+            <span className="code-key">&quot;name&quot;</span>:{" "}
+            <span className="code-string">&quot;{data.name}&quot;</span>,
+            {"\n  "}
+            <span className="code-key">&quot;role&quot;</span>:{" "}
+            <span className="code-string">&quot;{data.role}&quot;</span>,
+            {"\n  "}
+            <span className="code-key">&quot;focus&quot;</span>: [
+            {data.focus.map((item, index) => (
+              <span key={item}>
+                {"\n    "}
+                <span className="code-string">&quot;{item}&quot;</span>
+                {index < data.focus.length - 1 ? "," : ""}
               </span>
-            </div>
-            <div className="code-line">
-              <span className="line-no">03</span>
-              <span>
-                &nbsp;&nbsp;<span className="code-key">&quot;role&quot;</span>:{" "}
-                <span className="code-string">
-                  &quot;Backend Developer&quot;
-                </span>
-                ,
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-no">04</span>
-              <span>
-                &nbsp;&nbsp;<span className="code-key">&quot;focus&quot;</span>:
-                [
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-no">05</span>
-              <span>
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                <span className="code-string">&quot;thoughtful APIs&quot;</span>
-                ,
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-no">06</span>
-              <span>
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                <span className="code-string">
-                  &quot;efficient databases&quot;
-                </span>
-                ,
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-no">07</span>
-              <span>
-                &nbsp;&nbsp;&nbsp;&nbsp;
-                <span className="code-string">
-                  &quot;reliable systems&quot;
-                </span>
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-no">08</span>
-              <span>&nbsp;&nbsp;],</span>
-            </div>
-            <div className="code-line">
-              <span className="line-no">09</span>
-              <span>
-                &nbsp;&nbsp;<span className="code-key">&quot;loves&quot;</span>:{" "}
-                <span className="code-string">
-                  &quot;the details that matter&quot;
-                </span>
-              </span>
-            </div>
-            <div className="code-line">
-              <span className="line-no">10</span>
-              <span className="code-punctuation">{"}"}</span>
-              <span className="terminal-caret" aria-hidden="true" />
-            </div>
-          </div>
+            ))}
+            {"\n  "}],{"\n  "}
+            <span className="code-key">&quot;loves&quot;</span>:{" "}
+            <span className="code-string">&quot;{data.loves}&quot;</span>
+            {"\n"}
+            <span className="code-punctuation">{"}"}</span>
+          </pre>
         </div>
-        <div className="terminal-footer">
+        <div className="inkstone-footer">
           <span className={`request-status ${state}`} role="status">
-            <span className="status-dot" />
             {state === "idle"
-              ? "Ready when you are"
+              ? "Ready when you are."
               : state === "loading"
-                ? "Sending request…"
+                ? "Sending…"
                 : state === "success"
-                  ? "200 OK · Response received"
-                  : "Couldn’t connect. Try again."}
+                  ? "200 OK, that came from the server just now."
+                  : "Couldn’t connect. Try again?"}
           </span>
           <button
             className="request-button"
@@ -158,42 +97,17 @@ export default function ApiTerminal() {
             onClick={sendRequest}
           >
             {state === "loading" ? (
-              <SpinnerGapIcon className="spin" size={12} />
+              <SpinnerGapIcon className="spin" size={13} />
             ) : (
-              <PlayIcon size={11} weight="fill" />
+              <PlayIcon size={12} weight="fill" />
             )}
             {state === "success" ? "Run again" : "Send request"}
           </button>
         </div>
       </div>
-      <div
-        className="architecture"
-        aria-label="Illustrative backend architecture"
-      >
-        <div className="architecture-node">
-          <HardDrivesIcon size={19} />
-          <span className="architecture-node-label">API layer</span>
-          <span className="architecture-node-detail">Node.js / NestJS</span>
-        </div>
-        <ArrowRightIcon className="architecture-arrow" size={16} />
-        <div className="architecture-node">
-          <DatabaseIcon size={19} />
-          <span className="architecture-node-label">Database</span>
-          <span className="architecture-node-detail">PostgreSQL</span>
-        </div>
-        <ArrowRightIcon className="architecture-arrow" size={16} />
-        <div className="architecture-node">
-          <span className="redis-glyph" aria-hidden="true">
-            ≋
-          </span>
-          <span className="architecture-node-label">Cache</span>
-          <span className="architecture-node-detail">Redis</span>
-        </div>
-      </div>
-      <div className="visual-caption">
-        <span className="dot" />
-        Good things happen behind the scenes.
-      </div>
-    </div>
+      <figcaption className="visual-caption">
+        Request in, response out. Most of my days live somewhere in between.
+      </figcaption>
+    </figure>
   );
 }

@@ -1,15 +1,14 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUpRightIcon } from "@phosphor-icons/react/dist/csr/ArrowUpRight";
-import { CodeIcon } from "@phosphor-icons/react/dist/csr/Code";
 import { ListIcon } from "@phosphor-icons/react/dist/csr/List";
 import { XIcon } from "@phosphor-icons/react/dist/csr/X";
 
 const links = [
-  { href: "#about", label: "About", index: "01" },
-  { href: "#stack", label: "Stack", index: "02" },
-  { href: "#projects", label: "Explorations", index: "03" },
+  { href: "#about", label: "About", index: "壹" },
+  { href: "#stack", label: "Stack", index: "贰" },
+  { href: "#projects", label: "Explorations", index: "叁" },
+  { href: "#approach", label: "Approach", index: "肆" },
 ];
 
 export default function Navbar() {
@@ -54,10 +53,10 @@ export default function Navbar() {
           aria-label="Luke, back to home"
           onClick={() => setOpen(false)}
         >
-          <span className="brand-mark">
-            <CodeIcon size={20} weight="bold" />
+          <span className="brand-mark" lang="zh" aria-hidden="true">
+            乐
           </span>
-          luke<span className="brand-period">.</span>
+          Luke
         </a>
         <nav className="desktop-nav" aria-label="Main navigation">
           {links.map((link) => (
@@ -67,13 +66,15 @@ export default function Navbar() {
               className={active === link.href ? "active" : ""}
               aria-current={active === link.href ? "location" : undefined}
             >
-              <span className="nav-index">{link.index}</span>
+              <span className="nav-index" lang="zh" aria-hidden="true">
+                {link.index}
+              </span>
               {link.label}
             </a>
           ))}
         </nav>
         <a className="header-contact" href="#contact">
-          Let’s talk <ArrowUpRightIcon size={15} />
+          Say hello
         </a>
         <button
           ref={toggle}
@@ -94,13 +95,17 @@ export default function Navbar() {
       >
         {links.map((link) => (
           <a key={link.href} href={link.href} onClick={() => setOpen(false)}>
-            <span className="nav-index">{link.index}</span>
+            <span className="nav-index" lang="zh" aria-hidden="true">
+              {link.index}
+            </span>
             {link.label}
-            <ArrowUpRightIcon size={16} />
           </a>
         ))}
         <a href="#contact" onClick={() => setOpen(false)}>
-          Let’s talk <ArrowUpRightIcon size={16} />
+          <span className="nav-index" lang="zh" aria-hidden="true">
+            伍
+          </span>
+          Say hello
         </a>
       </nav>
     </header>
